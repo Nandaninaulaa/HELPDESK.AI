@@ -115,6 +115,39 @@ describe("TicketTagManager fuzzy autocomplete Enter behavior", () => {
     ).toBeNull();
   });
 
+  it("does not intercept ArrowDown or Enter during IME composition", async () => {
+    await renderTicketTagManager();
+    const input = await searchFor("network");
+
+    await act(async () => {
+      const arrowDown = new KeyboardEvent("keydown", {
+        key: "ArrowDown",
+        isComposing: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      input.dispatchEvent(arrowDown);
+      expect(arrowDown.defaultPrevented).toBe(false);
+    });
+
+    expect(input.getAttribute("aria-activedescendant")).toBeNull();
+
+    await act(async () => {
+      const enter = new KeyboardEvent("keydown", {
+        key: "Enter",
+        isComposing: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      input.dispatchEvent(enter);
+      expect(enter.defaultPrevented).toBe(false);
+    });
+
+    expect(input.value).toBe("network");
+    expect(container.querySelector('[aria-label="Remove tag network"]')).toBeNull();
+    expect(container.querySelector('[aria-label="Remove tag network-outage"]')).toBeNull();
+  });
+
   it("selects the highlighted suggestion after ArrowDown and Enter", async () => {
     await renderTicketTagManager();
     const input = await searchFor("network");
