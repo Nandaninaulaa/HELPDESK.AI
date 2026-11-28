@@ -160,6 +160,9 @@ export default function TicketTagManager({
 
   // ── Custom tag input ────────────────────────────────────────────────────────
   function handleKeyDown(event) {
+    // Do not steal Arrow/Enter keys from an active IME composition session.
+    if (event.nativeEvent.isComposing) return;
+
     if (event.key === "ArrowDown" && inputValue === debouncedInputValue && autocompleteOptions.length > 0) {
       event.preventDefault();
       setShowDropdown(true);
