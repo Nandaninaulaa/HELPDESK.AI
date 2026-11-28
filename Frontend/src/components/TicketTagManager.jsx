@@ -176,8 +176,13 @@ export default function TicketTagManager({
 
     if (event.key === "Enter" && inputValue.trim()) {
       event.preventDefault();
-      if (showDropdown && autocompleteOptions.length > 0 && inputValue === debouncedInputValue) {
-        selectAutocompleteTag(autocompleteOptions[activeSuggestionIndex] || autocompleteOptions[0]);
+      if (
+        showDropdown &&
+        inputValue === debouncedInputValue &&
+        activeSuggestionIndex >= 0 &&
+        activeSuggestionIndex < autocompleteOptions.length
+      ) {
+        selectAutocompleteTag(autocompleteOptions[activeSuggestionIndex]);
         return;
       }
 
